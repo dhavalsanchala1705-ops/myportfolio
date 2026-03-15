@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhaval Sanchala | Cloud Practitioner Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        aws: {
+                            navy: '#232F3E',
+                            dark: '#131A22',
+                            violet: '#4f46e5',
+                            light: '#eaeded',
+                            blue: '#007eb9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Amazon Ember"', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f2f4f8;
+        }
+        
+        .aws-card {
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+        
+        .aws-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(35, 47, 62, 0.1);
+            border-top: 4px solid #4f46e5;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #232F3E, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hex {
+            position: relative;
+            width: 80px; 
+            height: 46.19px;
+            background-color: #232F3E;
+            margin: 23.09px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .hex:before,
+        .hex:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+        }
+
+        .hex:before {
+            bottom: 100%;
+            border-bottom: 23.09px solid #232F3E;
+        }
+
+        .hex:after {
+            top: 100%;
+            width: 0;
+            border-top: 23.09px solid #232F3E;
+        }
+        
+        .hex:hover {
+            transform: scale(1.1);
+            background-color: #4f46e5;
+        }
+        .hex:hover:before { border-bottom-color: #4f46e5; }
+        .hex:hover:after { border-top-color: #4f46e5; }
+        
+        .hex-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #eaeded;
+            z-index: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .timeline-line {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-aws-violet selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="bg-aws-navy text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 font-bold text-xl tracking-wider">
+                    <span class="text-aws-violet">&lt;</span> DHAVAL <span class="text-aws-violet">/&gt;</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#about" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#experience" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Experience</a>
+                        <a href="#projects" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                        <a href="#skills" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#education" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Education & Certs</a>
+                    </div>
+                </div>
+
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-aws-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-aws-navy focus:ring-white" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-aws-dark" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#experience" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Experience</a>
+                <a href="#projects" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#skills" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#education" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Education & Certs</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-white pt-20 pb-32 overflow-hidden">
+        <div class="absolute inset-y-0 right-0 w-1/2 bg-aws-light rounded-l-full opacity-50 transform translate-x-1/3 z-0"></div>
+        <div class="absolute top-20 right-20 w-32 h-32 bg-aws-violet rounded-full opacity-10 animate-pulse mix-blend-multiply z-0"></div>
+        <div class="absolute bottom-20 left-20 w-48 h-48 bg-aws-blue rounded-full opacity-10 animate-pulse mix-blend-multiply z-0" style="animation-delay: 1s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+            <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-white shadow-xl overflow-hidden mb-8 bg-gray-200">
+                <img src="https://ui-avatars.com/api/?name=Dhaval+Sanchala&background=232F3E&color=fff&size=256" alt="Profile Picture" class="w-full h-full object-cover">
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+                Hi, I'm <span class="gradient-text">Dhaval Sanchala</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500 font-medium">
+                Aspiring Cloud Professional | AWS Certified Cloud Practitioner
+            </p>
+            <p class="mt-2 text-lg text-gray-400">Foundation in cloud concepts, networking, and software development.</p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
+                <a href="https://drive.google.com/file/d/1_JKFWYc4QJFzDl4SbDl0WQpj6Xl9ZMHs/view?usp=drive_link" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-aws-violet hover:bg-indigo-400 md:py-4 md:text-lg transition-all shadow-lg">
+                    <i class="fas fa-file-pdf mr-2"></i> View Resume
+                </a>
+                <a href="https://www.linkedin.com/in/dhaval-sanchala-114832320?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-aws-navy hover:bg-gray-800 md:py-4 md:text-lg transition-all shadow-lg">
+                    <i class="fab fa-linkedin mr-2"></i> Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Discover</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
+                    About Me
+                </p>
+                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden aws-card p-8 md:p-12 border border-gray-100">
+                <div class="prose prose-lg text-gray-600 mx-auto text-center md:text-left">
+                    <p class="mb-4">
+                        I am an aspiring cloud professional and AWS Certified Cloud Practitioner with a strong foundation in cloud concepts, networking, and software development. 
+                    </p>
+                    <p>
+                        I am intensely focused on gaining hands-on experience and building scalable solutions using modern cloud technologies. My goal is to continually learn and apply best practices in cloud architecture to drive impactful, real-world solutions.
+                    </p>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4 text-center border-t border-gray-100 pt-8">
+                    <div>
+                        <div class="text-4xl font-extrabold text-aws-navy">3</div>
+                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">Certifications</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-extrabold text-aws-navy">2</div>
+                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">Major Projects</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-extrabold text-aws-violet">8.96</div>
+                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">B.E. CGPA</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-extrabold text-aws-navy">100%</div>
+                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">Commitment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Journey</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
+                    Experience
+                </p>
+                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+
+                <div class="relative z-10 mb-12 flex flex-col md:flex-row justify-between items-center w-full group">
+                    <div class="order-1 md:w-5/12 hidden md:block"></div>
+                    <div class="z-20 flex items-center order-1 w-10 h-10 bg-aws-violet rounded-full shadow-md border-4 border-white group-hover:scale-110 transition-transform absolute left-[15px] md:left-1/2 md:-ml-5">
+                       <i class="fas fa-briefcase text-white text-sm mx-auto"></i>
+                    </div>
+                    <div class="order-1 bg-white rounded-xl shadow-lg w-full md:w-5/12 px-6 py-6 border border-gray-100 aws-card ml-12 md:ml-0 group-hover:bg-aws-light transition-colors relative">
+                        <div class="hidden md:block absolute top-6 -left-3 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-white border-b-8 border-b-transparent"></div>
+                        
+                        <h3 class="font-bold text-aws-navy text-xl">AI Architect Certification Summer Intern</h3>
+                        <h4 class="text-aws-violet font-medium mb-1">IBM SkillBuild x CSRBOX</h4>
+                        <p class="text-sm text-gray-400 mb-4"><i class="far fa-calendar-alt mr-1"></i> July 4, 2025 - August 7, 2025</p>
+                        <ul class="list-disc list-inside text-gray-600 text-sm space-y-2">
+                            <li>Summer internship from certification program on Agentic AI.</li>
+                            <li>Track: From Learner to Builder - Become an AI Architect.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mb-12 flex flex-col md:flex-row justify-between items-center w-full group">
+                    <div class="order-1 bg-white rounded-xl shadow-lg w-full md:w-5/12 px-6 py-6 border border-gray-100 aws-card ml-12 md:ml-0 md:text-right group-hover:bg-aws-light transition-colors relative">
+                        <div class="hidden md:block absolute top-6 -right-3 w-0 h-0 border-t-8 border-t-transparent border-l-8 border-l-white border-b-8 border-b-transparent"></div>
+                        
+                        <h3 class="font-bold text-aws-navy text-xl">AWS Academy Co-ordinator</h3>
+                        <h4 class="text-aws-violet font-medium mb-1">SVIT Vasad</h4>
+                        <p class="text-sm text-gray-400 mb-4 md:flex md:justify-end md:items-center"><i class="far fa-calendar-alt mr-1"></i> Academic Role</p>
+                        <ul class="list-disc text-gray-600 text-sm space-y-2 md:list-none">
+                            <li>Coordinated AWS Academy initiatives and guided students through core cloud concepts and practical labs. <span class="hidden md:inline-block ml-2 w-1.5 h-1.5 bg-gray-300 rounded-full"></span></li>
+                        </ul>
+                    </div>
+                    <div class="z-20 flex items-center order-1 w-10 h-10 bg-aws-navy rounded-full shadow-md border-4 border-white group-hover:scale-110 transition-transform absolute left-[15px] md:left-1/2 md:-ml-5">
+                       <i class="fas fa-users text-white text-sm mx-auto"></i>
+                    </div>
+                    <div class="order-1 md:w-5/12 hidden md:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Portfolio</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
+                    Featured Projects
+                </p>
+                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 aws-card flex flex-col h-full">
+                    <div class="h-48 bg-aws-navy relative overflow-hidden group">
+                        <div class="absolute inset-0 flex items-center justify-center text-white opacity-20 transform scale-150 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-brain text-9xl"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 bg-aws-violet text-white text-xs font-bold px-3 py-1 rounded-tr-lg">AI & EdTech</div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Fundaminds AI</h3>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">Built an AI-driven aptitude testing web platform featuring teacher-managed rooms, unique student access codes, dynamic quiz generations, and real-time performance analytics dashboards.</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Artificial Intelligence</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Web Platform</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 aws-card flex flex-col h-full">
+                    <div class="h-48 bg-aws-dark relative overflow-hidden group">
+                        <div class="absolute inset-0 flex items-center justify-center text-white opacity-20 transform scale-150 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-leaf text-9xl"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-tr-lg">Sustainability & Smart Platforms</div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Eco Earn</h3>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">Developed a smart e-waste disposal web platform that enables users to schedule appliance pickups by authorized recyclers and earn reward points based on recyclable value, promoting sustainable waste management.</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Web App</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">GreenTech</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-aws-navy text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-5">
+            <svg width="404" height="404" fill="none" viewBox="0 0 404 404" aria-hidden="true"><defs><pattern id="1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="4" height="4" fill="currentColor"></rect></pattern></defs><rect width="404" height="404" fill="url(#1)"></rect></svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Expertise</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                    Technical Skills
+                </p>
+                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
+            </div>
+
+            <div class="mb-16">
+                <h3 class="text-xl font-medium text-gray-300 mb-8 text-center">AWS Core Services</h3>
+                <div class="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
+                    <div class="flex flex-col items-center mx-4 mb-4">
+                        <div class="hex group">
+                            <div class="hex-content"><i class="fas fa-server"></i></div>
+                        </div>
+                        <span class="text-xs font-semibold mt-2 text-gray-300">EC2</span>
+                    </div>
+                    <div class="flex flex-col items-center mx-4 mb-4">
+                        <div class="hex">
+                            <div class="hex-content"><i class="fas fa-box"></i></div>
+                        </div>
+                        <span class="text-xs font-semibold mt-2 text-gray-300">S3</span>
+                    </div>
+                    <div class="flex flex-col items-center mx-4 mb-4">
+                        <div class="hex">
+                            <div class="hex-content"><i class="fas fa-database"></i></div>
+                        </div>
+                        <span class="text-xs font-semibold mt-2 text-gray-300">RDS</span>
+                    </div>
+                    <div class="flex flex-col items-center mx-4 mb-4">
+                        <div class="hex">
+                            <div class="hex-content"><i class="fas fa-network-wired"></i></div>
+                        </div>
+                        <span class="text-xs font-semibold mt-2 text-gray-300">VPC</span>
+                    </div>
+                    <div class="flex flex-col items-center mx-4 mb-4">
+                        <div class="hex">
+                            <div class="hex-content"><i class="fas fa-bolt"></i></div>
+                        </div>
+                        <span class="text-xs font-semibold mt-2 text-gray-300">Lambda</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 mt-12 max-w-5xl mx-auto">
+                <div class="bg-aws-dark p-6 rounded-xl border border-gray-700 hover:border-aws-violet transition-colors">
+                    <h3 class="text-lg font-bold text-white mb-4 border-b border-gray-700 pb-2"><i class="fas fa-code text-aws-blue mr-2"></i> Languages & Frameworks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Python</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">NumPy</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Pandas</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Matplotlib</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Java</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">C Language</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">SQL</span>
+                    </div>
+                </div>
+
+                <div class="bg-aws-dark p-6 rounded-xl border border-gray-700 hover:border-aws-violet transition-colors">
+                    <h3 class="text-lg font-bold text-white mb-4 border-b border-gray-700 pb-2"><i class="fas fa-tools text-aws-blue mr-2"></i> Environments & OS</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Linux</span>
+                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">AWS Environment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certificates Section -->
+    <section id="education" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Background</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
+                    Education & Credentials
+                </p>
+                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Education Column -->
+                <div>
+                    <h3 class="text-2xl font-bold text-aws-navy mb-8 flex items-center">
+                        <i class="fas fa-graduation-cap text-aws-blue mr-3"></i> Formal Education
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-aws-violet group hover:bg-gray-50 transition-colors">
+                            <h4 class="text-xl font-bold text-gray-900">B.E. in Computer Engineering</h4>
+                            <div class="text-aws-violet font-medium mt-1">SVIT Vasad</div>
+                            <div class="text-sm text-gray-500 mt-2"><i class="far fa-calendar-alt mr-1"></i> 2023 - 2027</div>
+                            <div class="mt-4 inline-block bg-aws-navy text-white px-3 py-1 rounded text-sm font-bold shadow-sm">
+                                CGPA: 8.96
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications Column -->
+                <div>
+                    <h3 class="text-2xl font-bold text-aws-navy mb-8 flex items-center">
+                        <i class="fas fa-award text-aws-violet mr-3"></i> Certifications
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <a href="https://www.credly.com/badges/cf7e355c-aec4-4bde-b65a-23c2a5af66be/public_url" target="_blank" class="block bg-white p-5 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center aws-card group hover:!border-aws-violet">
+                            <div class="w-16 h-16 bg-aws-light rounded-full flex items-center justify-center mb-4 group-hover:bg-aws-violet transition-colors">
+                                <i class="fas fa-cloud text-2xl text-aws-navy group-hover:text-white"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">AWS Certified Cloud Practitioner</h4>
+                            <span class="text-xs font-semibold text-aws-violet mt-auto">View Credential <i class="fas fa-external-link-alt ml-1"></i></span>
+                        </a>
+
+                        <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center aws-card group">
+                            <div class="w-16 h-16 bg-aws-light rounded-full flex items-center justify-center mb-4 group-hover:bg-aws-blue transition-colors">
+                                <i class="fas fa-certificate text-2xl text-aws-navy group-hover:text-white"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">AWS Cloud Practitioner Essentials</h4>
+                        </div>
+                         
+                         <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center aws-card group sm:col-span-2 md:col-span-1 md:col-start-1">
+                            <div class="w-16 h-16 bg-aws-light rounded-full flex items-center justify-center mb-4 group-hover:bg-gray-800 transition-colors">
+                                <i class="fab fa-google text-2xl text-aws-navy group-hover:text-white"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900 text-sm mb-2">Google Cloud Career Launchpad: Gen AI Leader Track</h4>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-aws-dark text-white pt-16 pb-8 border-t-[6px] border-aws-violet">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start mb-12">
+                
+                <div class="mb-8 md:mb-0 text-center md:text-left max-w-sm">
+                    <div class="font-bold text-2xl tracking-wider mb-4">
+                        <span class="text-aws-violet">&lt;</span> DHAVAL <span class="text-aws-violet">/&gt;</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Building the future of cloud infrastructure. Let's connect and discuss how I can bring value to your team.
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-200">Connect With Me</h3>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/dhaval-sanchala-114832320?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-aws-blue transition-colors duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="mailto:dhavalsanchala1705@gmail.com" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-aws-violet transition-colors duration-300">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4 md:mt-6">
+                         <a href="https://drive.google.com/file/d/1_JKFWYc4QJFzDl4SbDl0WQpj6Xl9ZMHs/view?usp=drive_link" target="_blank" class="text-sm font-medium text-aws-violet hover:text-white transition-colors">
+                            <i class="fas fa-download mr-1"></i> Download Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Dhaval Sanchala. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Built with HTML & Tailwind CSS</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
