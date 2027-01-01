@@ -1,524 +1,751 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhaval Sanchala | Cloud Practitioner Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        aws: {
-                            navy: '#232F3E',
-                            dark: '#131A22',
-                            violet: '#4f46e5',
-                            light: '#eaeded',
-                            blue: '#007eb9'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Amazon Ember"', 'Arial', 'sans-serif'],
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dhaval Sanchala - AWS Certified Cloud Practitioner and DevOps & Cloud enthusiast portfolio.">
+  <meta name="theme-color" content="#07111f">
+  <title>Dhaval Sanchala | DevOps &amp; Cloud</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#07111f',
+            panel: '#0d1b2d',
+            panel2: '#12243b',
+            accent: '#22d3ee',
+            muted: '#94a3b8'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Liberation Mono', 'monospace']
+          }
         }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f2f4f8;
-        }
-        
-        .aws-card {
-            transition: all 0.3s ease;
-            border-top: 4px solid transparent;
-        }
-        
-        .aws-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(35, 47, 62, 0.1);
-            border-top: 4px solid #4f46e5;
-        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #0d1b2d;
+      --surface-2: #12243b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26384f;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, .12);
+      --hero-a: rgba(34, 211, 238, .16);
+      --hero-b: rgba(99, 102, 241, .12);
+      --card-gradient: linear-gradient(145deg, #0d1b2d, #12243b);
+      --page-gradient: #07111f;
+      --header-bg: rgba(7, 17, 31, .88);
+      --shadow: rgba(2, 8, 23, .28);
+    }
 
-        .gradient-text {
-            background: linear-gradient(135deg, #232F3E, #4f46e5);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hex {
-            position: relative;
-            width: 80px; 
-            height: 46.19px;
-            background-color: #232F3E;
-            margin: 23.09px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s;
-        }
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #ffffff;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #e2e8f0;
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, .1);
+      --hero-a: rgba(34, 211, 238, .14);
+      --hero-b: transparent;
+      --card-gradient: #ffffff;
+      --page-gradient: #f8fafc;
+      --header-bg: rgba(255, 255, 255, .9);
+      --shadow: rgba(15, 23, 42, .12);
+      --section-alt: #ffffff;
+      --section-base: #f8fafc;
+      --terminal-bg: #0f172a;
+      --terminal-text: #f8fafc;
+      --terminal-border: #1e293b;
+      --terminal-shadow: rgba(15, 23, 42, .28);
+      --resume-hover: #155e75;
+      --cyan-border: #22d3ee;
+    }
 
-        .hex:before,
-        .hex:after {
-            content: "";
-            position: absolute;
-            width: 0;
-            border-left: 40px solid transparent;
-            border-right: 40px solid transparent;
-        }
-
-        .hex:before {
-            bottom: 100%;
-            border-bottom: 23.09px solid #232F3E;
-        }
-
-        .hex:after {
-            top: 100%;
-            width: 0;
-            border-top: 23.09px solid #232F3E;
-        }
-        
-        .hex:hover {
-            transform: scale(1.1);
-            background-color: #4f46e5;
-        }
-        .hex:hover:before { border-bottom-color: #4f46e5; }
-        .hex:hover:after { border-top-color: #4f46e5; }
-        
-        .hex-content {
-            position: relative;
-            z-index: 1;
-            color: white;
-            font-size: 24px;
-        }
-        
-        .timeline-line {
-            position: absolute;
-            left: 20px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background-color: #eaeded;
-            z-index: 0;
-        }
-        
-        @media (min-width: 768px) {
-            .timeline-line {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-        }
-    </style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-gradient);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    html[data-theme="light"] body {
+      background-attachment: fixed;
+    }
+    ::selection { background: var(--accent); color: #07111f; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .surface { background: var(--surface); border-color: var(--border); }
+    .surface-2 { background: var(--surface-2); border-color: var(--border); }
+    .text-muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .accent-bg { background: var(--accent); }
+    .accent-soft { background: var(--accent-soft); }
+    .border-theme { border-color: var(--border); }
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(148, 163, 184, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    html[data-theme="light"] .grid-pattern {
+      background-image:
+        linear-gradient(rgba(71, 85, 105, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71, 85, 105, .07) 1px, transparent 1px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 25% 40%, var(--hero-a), transparent 42%),
+        radial-gradient(circle at 78% 30%, var(--hero-b), transparent 45%);
+    }
+    html[data-theme="light"] .hero-glow {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, .22), transparent 31%),
+        radial-gradient(circle at 8% 88%, rgba(59, 130, 246, .12), transparent 28%);
+      filter: blur(42px);
+    }
+    html[data-theme="light"] header {
+      background: var(--header-bg);
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: none;
+    }
+    html[data-theme="light"] #hero h1 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] #hero h1 .accent {
+      background: linear-gradient(120deg, #0e7490, #1d4ed8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="light"] #hero .hero-tagline {
+      color: #334155;
+      font-weight: 500;
+      opacity: 1;
+    }
+    html[data-theme="light"] #hero::before,
+    html[data-theme="light"] #hero::after { display: none; }
+    html[data-theme="light"] #hero .accent-bg {
+      background: #0e7490;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(14, 116, 144, .18);
+    }
+    html[data-theme="light"] #hero .accent-bg:hover { background: #155e75; }
+    html[data-theme="light"] #hero a[href="#contact"] {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    #hero .hero-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1.5rem;
+    }
+    #hero .hero-tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      border-radius: 9999px;
+      padding: .42rem .68rem;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: .72rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    #hero .hero-tech-pill img {
+      width: auto;
+      height: 18px;
+      max-width: 28px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    html[data-theme="light"] #hero .hero-tech-pill {
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .05);
+    }
+    html:not([data-theme="light"]) #hero .hero-tech-pill {
+      border: 1px solid #1e3a52;
+      background: #0f1b2d;
+      color: #e2e8f0;
+    }
+    html:not([data-theme="light"]) #hero .aws-badge-logo {
+      filter: brightness(0) invert(1);
+    }
+    .logo-tile {
+      width: 52px;
+      height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #dbe5ef;
+      padding: 9px;
+    }
+    .logo-tile img { width: 100%; height: 100%; object-fit: contain; }
+    .card {
+      background: var(--card-gradient);
+      border: 1px solid var(--border);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 45px var(--shadow);
+    }
+    html[data-theme="light"] .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .07);
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .card::before {
+      content: none;
+    }
+    html[data-theme="light"] .card:hover {
+      border-color: #22d3ee;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, .12);
+    }
+    html[data-theme="light"] #pipeline { background: #f8fafc; }
+    html[data-theme="light"] section:not(#hero) h2 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] section:not(#hero) p.font-mono.accent {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: linear-gradient(120deg, #0e7490, #1d4ed8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="light"] #hero > div.relative > div:last-child > div {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #f8fafc;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, .28);
+    }
+    html[data-theme="light"] #hero > div.relative > div:last-child > div > div:first-child {
+      background: #0f172a;
+      border-color: #1e293b;
+      color: #f8fafc;
+    }
+    html[data-theme="light"] #hero > div.relative > div:last-child > div > div:last-child {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    html[data-theme="light"] #hero .cursor {
+      background: #22d3ee;
+    }
+    html[data-theme="light"] #hero > div.relative > div:last-child > div .accent,
+    html[data-theme="light"] #hero > div.relative > div:last-child > div #typed-skills { color: #22d3ee; }
+    html[data-theme="light"] #hero > div.relative > div:last-child > div .text-muted { color: #cbd5e1; }
+    html[data-theme="light"] #education,
+    html[data-theme="light"] #skills,
+    html[data-theme="light"] #projects,
+    html[data-theme="light"] #contact { background: #ffffff; }
+    html[data-theme="light"] #certifications,
+    html[data-theme="light"] #experience,
+    html[data-theme="light"] #achievements,
+    html[data-theme="light"] #about { background: #f8fafc; }
+    html[data-theme="light"] #contact > div > div {
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, .08);
+    }
+    html[data-theme="light"] #contact h2 {
+      color: #0f172a;
+    }
+    html[data-theme="light"] footer { background: #ffffff; }
+    html[data-theme="light"] .nav-link {
+      color: #334155;
+      text-decoration: none;
+    }
+    html[data-theme="light"] .nav-link::after {
+      left: 0;
+      bottom: -0.55rem;
+      width: 100%;
+      height: 2px;
+      border-radius: 0;
+      background: #0e7490;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    html[data-theme="light"] .nav-link:hover,
+    html[data-theme="light"] .nav-link.active { color: #0e7490; }
+    html[data-theme="light"] .nav-link:hover::after,
+    html[data-theme="light"] .nav-link.active::after { transform: scaleX(1); }
+    .pipeline-line {
+      background: linear-gradient(90deg, var(--accent), var(--border));
+    }
+    .nav-link.active { color: var(--accent); }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -1.1rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: translateX(-50%);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 3px;
+      background: var(--accent);
+      vertical-align: -2px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-<body class="text-gray-800 antialiased selection:bg-aws-violet selection:text-white">
+<body>
+  <a href="#main" class="fixed left-4 top-3 z-[60] -translate-y-24 rounded-md bg-cyan-400 px-4 py-2 font-bold text-slate-950 transition focus:translate-y-0">Skip to content</a>
 
-    <!-- Navbar -->
-    <nav class="bg-aws-navy text-white sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logo -->
-                <div class="flex-shrink-0 font-bold text-xl tracking-wider">
-                    <span class="text-aws-violet">&lt;</span> DHAVAL <span class="text-aws-violet">/&gt;</span>
-                </div>
-                
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-6">
-                        <a href="#about" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">About</a>
-                        <a href="#experience" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Experience</a>
-                        <a href="#projects" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Projects</a>
-                        <a href="#skills" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Skills</a>
-                        <a href="#education" class="hover:text-aws-violet transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium">Education & Certs</a>
-                    </div>
-                </div>
-
-                <div class="-mr-2 flex md:hidden">
-                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-aws-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-aws-navy focus:ring-white" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                        <span class="sr-only">Open main menu</span>
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="md:hidden hidden bg-aws-dark" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#about" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">About</a>
-                <a href="#experience" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Experience</a>
-                <a href="#projects" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Projects</a>
-                <a href="#skills" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Skills</a>
-                <a href="#education" class="hover:text-aws-violet block px-3 py-2 rounded-md text-base font-medium">Education & Certs</a>
-            </div>
-        </div>
+  <header class="sticky top-0 z-50 border-b border-theme surface/95 backdrop-blur-xl">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
+      <a href="#hero" class="focus-ring flex items-center gap-3 font-mono text-sm font-bold tracking-wider" aria-label="Dhaval Sanchala home">
+        <span class="accent">&lt;</span>DS<span class="accent">/&gt;</span>
+      </a>
+      <div class="hidden items-center gap-6 md:flex">
+        <a href="#about" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">About</a>
+        <a href="#education" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Education</a>
+        <a href="#certifications" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Certifications</a>
+        <a href="#skills" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Skills</a>
+        <a href="#experience" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Experience</a>
+        <a href="#projects" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Projects</a>
+        <a href="#achievements" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Achievements</a>
+        <a href="#contact" class="nav-link relative focus-ring text-sm text-muted transition hover:text-[var(--text)]">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" class="focus-ring grid h-10 w-10 place-items-center rounded-lg border border-theme surface-2" aria-label="Switch to light theme" title="Toggle theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+        <button id="menu-toggle" type="button" class="focus-ring grid h-10 w-10 place-items-center rounded-lg border border-theme surface-2 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
     </nav>
+    <div id="mobile-menu" class="hidden border-t border-theme surface px-5 py-4 md:hidden">
+      <div class="mx-auto grid max-w-7xl gap-2 sm:grid-cols-2">
+        <a href="#about" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">About</a>
+        <a href="#education" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Education</a>
+        <a href="#certifications" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Certifications</a>
+        <a href="#skills" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Skills</a>
+        <a href="#experience" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Experience</a>
+        <a href="#projects" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Projects</a>
+        <a href="#achievements" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Achievements</a>
+        <a href="#contact" class="mobile-link rounded-md px-3 py-2 text-muted hover:accent-soft">Contact</a>
+      </div>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative bg-white pt-20 pb-32 overflow-hidden">
-        <div class="absolute inset-y-0 right-0 w-1/2 bg-aws-light rounded-l-full opacity-50 transform translate-x-1/3 z-0"></div>
-        <div class="absolute top-20 right-20 w-32 h-32 bg-aws-violet rounded-full opacity-10 animate-pulse mix-blend-multiply z-0"></div>
-        <div class="absolute bottom-20 left-20 w-48 h-48 bg-aws-blue rounded-full opacity-10 animate-pulse mix-blend-multiply z-0" style="animation-delay: 1s;"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
-            <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-white shadow-xl overflow-hidden mb-8 bg-gray-200">
-                <img src="https://ui-avatars.com/api/?name=Dhaval+Sanchala&background=232F3E&color=fff&size=256" alt="Profile Picture" class="w-full h-full object-cover">
-            </div>
-            
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
-                Hi, I'm <span class="gradient-text">Dhaval Sanchala</span>
-            </h1>
-            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500 font-medium">
-                Aspiring Cloud Professional | AWS Certified Cloud Practitioner
-            </p>
-            <p class="mt-2 text-lg text-gray-400">Foundation in cloud concepts, networking, and software development.</p>
-            
-            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
-                <a href="https://drive.google.com/file/d/1_JKFWYc4QJFzDl4SbDl0WQpj6Xl9ZMHs/view?usp=drive_link" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-aws-violet hover:bg-indigo-400 md:py-4 md:text-lg transition-all shadow-lg">
-                    <i class="fas fa-file-pdf mr-2"></i> View Resume
-                </a>
-                <a href="https://www.linkedin.com/in/dhaval-sanchala-114832320?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-aws-navy hover:bg-gray-800 md:py-4 md:text-lg transition-all shadow-lg">
-                    <i class="fab fa-linkedin mr-2"></i> Connect on LinkedIn
-                </a>
-            </div>
+  <main id="main">
+    <section id="hero" class="relative overflow-hidden grid-pattern">
+      <div class="hero-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto grid min-h-[85vh] max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
+        <div class="reveal">
+          <p class="mb-5 font-mono text-xs uppercase tracking-[0.28em] accent">DevOps / Cloud Engineering</p>
+          <h1 class="max-w-3xl text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">Dhaval<br><span class="accent">Sanchala</span></h1>
+          <p class="hero-tagline mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">AWS Certified Cloud Practitioner | DevOps &amp; Cloud Enthusiast</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="https://drive.google.com/file/d/1hUSwReZ3Q55697JousMrJ5X2ReadLQAm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center justify-center gap-2 rounded-lg accent-bg px-6 py-3.5 font-bold text-slate-950 transition hover:-translate-y-0.5">
+              View Resume
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg>
+            </a>
+            <a href="#contact" class="focus-ring inline-flex items-center justify-center rounded-lg border border-theme surface px-6 py-3.5 font-bold transition hover:border-[var(--accent)]">Contact Me</a>
+          </div>
+          <div class="hero-tech-pills" aria-label="Core technologies">
+            <span class="hero-tech-pill"><img class="aws-badge-logo" src="assets/logos/aws.svg" alt="AWS official logo" width="18" height="18" loading="lazy">AWS</span>
+            <span class="hero-tech-pill"><img src="assets/logos/docker.svg" alt="Docker official logo" width="18" height="18" loading="lazy">Docker</span>
+            <span class="hero-tech-pill"><img src="assets/logos/terraform.svg" alt="Terraform official logo" width="18" height="18" loading="lazy">Terraform</span>
+            <span class="hero-tech-pill"><img src="assets/logos/jenkins.svg" alt="Jenkins official logo" width="18" height="18" loading="lazy">Jenkins</span>
+            <span class="hero-tech-pill"><img src="assets/logos/gitlab.svg" alt="GitLab official logo" width="18" height="18" loading="lazy">GitLab CI/CD</span>
+          </div>
         </div>
+
+        <div class="reveal lg:justify-self-end">
+          <div class="w-full max-w-md overflow-hidden rounded-xl border border-theme surface shadow-2xl">
+            <div class="flex items-center gap-2 border-b border-theme surface-2 px-4 py-3">
+              <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              <span class="ml-3 font-mono text-xs text-muted">dhaval@cloud:~</span>
+            </div>
+            <div class="min-h-64 p-5 font-mono text-sm leading-7 sm:p-6">
+              <p><span class="accent">$</span> whoami</p>
+              <p class="text-muted">dhaval-sanchala</p>
+              <p class="mt-4"><span class="accent">$</span> cat current-focus.txt</p>
+              <p class="mt-1 text-muted">AWS · CI/CD · Terraform · Docker</p>
+              <p class="mt-4"><span class="accent">$</span> <span id="typed-skills" aria-live="polite"></span><span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Discover</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
-                    About Me
-                </p>
-                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden aws-card p-8 md:p-12 border border-gray-100">
-                <div class="prose prose-lg text-gray-600 mx-auto text-center md:text-left">
-                    <p class="mb-4">
-                        I am an aspiring cloud professional and AWS Certified Cloud Practitioner with a strong foundation in cloud concepts, networking, and software development. 
-                    </p>
-                    <p>
-                        I am intensely focused on gaining hands-on experience and building scalable solutions using modern cloud technologies. My goal is to continually learn and apply best practices in cloud architecture to drive impactful, real-world solutions.
-                    </p>
-                </div>
-                
-                <div class="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4 text-center border-t border-gray-100 pt-8">
-                    <div>
-                        <div class="text-4xl font-extrabold text-aws-navy">3</div>
-                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">Certifications</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-extrabold text-aws-navy">2</div>
-                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">Major Projects</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-extrabold text-aws-violet">8.96</div>
-                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">B.E. CGPA</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-extrabold text-aws-navy">100%</div>
-                        <div class="mt-2 text-sm font-medium text-gray-500 uppercase">Commitment</div>
-                    </div>
-                </div>
-            </div>
+    <section id="pipeline" class="border-y border-theme surface-2 py-8" aria-label="Development pipeline">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="grid grid-cols-7 items-center text-center">
+          <div><span class="font-mono text-xs text-muted">01</span><p class="mt-1 font-semibold">Build</p></div>
+          <div class="pipeline-line h-px"></div>
+          <div><span class="font-mono text-xs text-muted">02</span><p class="mt-1 font-semibold">Test</p></div>
+          <div class="pipeline-line h-px"></div>
+          <div><span class="font-mono text-xs text-muted">03</span><p class="mt-1 font-semibold">Push</p></div>
+          <div class="pipeline-line h-px"></div>
+          <div><span class="font-mono text-xs text-muted">04</span><p class="mt-1 font-semibold">Deploy</p></div>
         </div>
+      </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 bg-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Journey</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
-                    Experience
-                </p>
-                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
-            </div>
-
-            <div class="relative max-w-4xl mx-auto">
-                <div class="timeline-line"></div>
-
-                <div class="relative z-10 mb-12 flex flex-col md:flex-row justify-between items-center w-full group">
-                    <div class="order-1 md:w-5/12 hidden md:block"></div>
-                    <div class="z-20 flex items-center order-1 w-10 h-10 bg-aws-violet rounded-full shadow-md border-4 border-white group-hover:scale-110 transition-transform absolute left-[15px] md:left-1/2 md:-ml-5">
-                       <i class="fas fa-briefcase text-white text-sm mx-auto"></i>
-                    </div>
-                    <div class="order-1 bg-white rounded-xl shadow-lg w-full md:w-5/12 px-6 py-6 border border-gray-100 aws-card ml-12 md:ml-0 group-hover:bg-aws-light transition-colors relative">
-                        <div class="hidden md:block absolute top-6 -left-3 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-white border-b-8 border-b-transparent"></div>
-                        
-                        <h3 class="font-bold text-aws-navy text-xl">AI Architect Certification Summer Intern</h3>
-                        <h4 class="text-aws-violet font-medium mb-1">IBM SkillBuild x CSRBOX</h4>
-                        <p class="text-sm text-gray-400 mb-4"><i class="far fa-calendar-alt mr-1"></i> July 4, 2025 - August 7, 2025</p>
-                        <ul class="list-disc list-inside text-gray-600 text-sm space-y-2">
-                            <li>Summer internship from certification program on Agentic AI.</li>
-                            <li>Track: From Learner to Builder - Become an AI Architect.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="relative z-10 mb-12 flex flex-col md:flex-row justify-between items-center w-full group">
-                    <div class="order-1 bg-white rounded-xl shadow-lg w-full md:w-5/12 px-6 py-6 border border-gray-100 aws-card ml-12 md:ml-0 md:text-right group-hover:bg-aws-light transition-colors relative">
-                        <div class="hidden md:block absolute top-6 -right-3 w-0 h-0 border-t-8 border-t-transparent border-l-8 border-l-white border-b-8 border-b-transparent"></div>
-                        
-                        <h3 class="font-bold text-aws-navy text-xl">AWS Academy Co-ordinator</h3>
-                        <h4 class="text-aws-violet font-medium mb-1">SVIT Vasad</h4>
-                        <p class="text-sm text-gray-400 mb-4 md:flex md:justify-end md:items-center"><i class="far fa-calendar-alt mr-1"></i> Academic Role</p>
-                        <ul class="list-disc text-gray-600 text-sm space-y-2 md:list-none">
-                            <li>Coordinated AWS Academy initiatives and guided students through core cloud concepts and practical labs. <span class="hidden md:inline-block ml-2 w-1.5 h-1.5 bg-gray-300 rounded-full"></span></li>
-                        </ul>
-                    </div>
-                    <div class="z-20 flex items-center order-1 w-10 h-10 bg-aws-navy rounded-full shadow-md border-4 border-white group-hover:scale-110 transition-transform absolute left-[15px] md:left-1/2 md:-ml-5">
-                       <i class="fas fa-users text-white text-sm mx-auto"></i>
-                    </div>
-                    <div class="order-1 md:w-5/12 hidden md:block"></div>
-                </div>
-            </div>
+    <section id="about" class="scroll-mt-20 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-20">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[.24em] accent">01 / About</p>
+            <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Cloud-first mindset.</h2>
+          </div>
+          <div class="card rounded-2xl p-7 sm:p-9">
+            <p class="text-xl leading-relaxed text-muted sm:text-2xl">B.E. Computer Engineering student who builds CI/CD pipelines and cloud infrastructure on AWS.</p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Portfolio</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
-                    Featured Projects
-                </p>
-                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 aws-card flex flex-col h-full">
-                    <div class="h-48 bg-aws-navy relative overflow-hidden group">
-                        <div class="absolute inset-0 flex items-center justify-center text-white opacity-20 transform scale-150 group-hover:scale-110 transition-transform duration-500">
-                            <i class="fas fa-brain text-9xl"></i>
-                        </div>
-                        <div class="absolute bottom-0 left-0 bg-aws-violet text-white text-xs font-bold px-3 py-1 rounded-tr-lg">AI & EdTech</div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Fundaminds AI</h3>
-                        <p class="text-gray-600 text-sm mb-4 flex-grow">Built an AI-driven aptitude testing web platform featuring teacher-managed rooms, unique student access codes, dynamic quiz generations, and real-time performance analytics dashboards.</p>
-                        
-                        <div class="mb-4">
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Artificial Intelligence</span>
-                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Web Platform</span>
-                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Analytics</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 aws-card flex flex-col h-full">
-                    <div class="h-48 bg-aws-dark relative overflow-hidden group">
-                        <div class="absolute inset-0 flex items-center justify-center text-white opacity-20 transform scale-150 group-hover:scale-110 transition-transform duration-500">
-                            <i class="fas fa-leaf text-9xl"></i>
-                        </div>
-                        <div class="absolute bottom-0 left-0 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-tr-lg">Sustainability & Smart Platforms</div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Eco Earn</h3>
-                        <p class="text-gray-600 text-sm mb-4 flex-grow">Developed a smart e-waste disposal web platform that enables users to schedule appliance pickups by authorized recyclers and earn reward points based on recyclable value, promoting sustainable waste management.</p>
-                        
-                        <div class="mb-4">
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">Web App</span>
-                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded font-medium">GreenTech</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section id="education" class="scroll-mt-20 border-y border-theme surface-2 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[.24em] accent">02 / Education</p>
+          <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Education</h2>
         </div>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <article class="card reveal rounded-2xl p-7">
+            <p class="font-mono text-xs accent">2023-2027</p>
+            <h3 class="mt-4 text-2xl font-bold">B.E. Computer Engineering</h3>
+            <p class="mt-2 text-muted">SVIT Vasad, GTU</p>
+            <p class="mt-6 inline-flex rounded-full accent-soft px-3 py-1 font-mono text-sm accent">CGPA 9.15</p>
+          </article>
+          <article class="card reveal rounded-2xl p-7">
+            <p class="font-mono text-xs accent">2023</p>
+            <h3 class="mt-4 text-2xl font-bold">HSC</h3>
+            <p class="mt-2 text-muted">Sardar Vallabhbhai Vidyalaya, GSEB</p>
+            <p class="mt-6 inline-flex rounded-full accent-soft px-3 py-1 font-mono text-sm accent">79.23%</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-aws-navy text-white relative overflow-hidden">
-        <div class="absolute top-0 right-0 opacity-5">
-            <svg width="404" height="404" fill="none" viewBox="0 0 404 404" aria-hidden="true"><defs><pattern id="1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="4" height="4" fill="currentColor"></rect></pattern></defs><rect width="404" height="404" fill="url(#1)"></rect></svg>
+    <section id="certifications" class="scroll-mt-20 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[.24em] accent">03 / Certifications</p>
+          <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Credentials</h2>
         </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Expertise</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
-                    Technical Skills
-                </p>
-                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
+        <div class="grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
+          <a href="https://www.credly.com/badges/cf7e355c-aec4-4bde-b65a-23c2a5af66be/public_url" target="_blank" rel="noopener noreferrer" class="card reveal focus-ring grid gap-6 rounded-2xl p-7 sm:grid-cols-[180px_1fr] sm:items-center sm:p-9">
+            <img src="assets/aws-certified-cloud-practitioner.png" alt="Official AWS Certified Cloud Practitioner Credly badge" class="mx-auto w-40 sm:w-44" loading="lazy">
+            <div>
+              <p class="font-mono text-xs accent">AWS / CLF-C02</p>
+              <h3 class="mt-3 text-2xl font-bold sm:text-3xl">AWS Certified Cloud Practitioner</h3>
+              <p class="mt-3 font-mono text-sm text-muted">Score: 820/1000</p>
+              <span class="mt-5 inline-block text-sm font-bold accent">View Credly credential →</span>
             </div>
-
-            <div class="mb-16">
-                <h3 class="text-xl font-medium text-gray-300 mb-8 text-center">AWS Core Services</h3>
-                <div class="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
-                    <div class="flex flex-col items-center mx-4 mb-4">
-                        <div class="hex group">
-                            <div class="hex-content"><i class="fas fa-server"></i></div>
-                        </div>
-                        <span class="text-xs font-semibold mt-2 text-gray-300">EC2</span>
-                    </div>
-                    <div class="flex flex-col items-center mx-4 mb-4">
-                        <div class="hex">
-                            <div class="hex-content"><i class="fas fa-box"></i></div>
-                        </div>
-                        <span class="text-xs font-semibold mt-2 text-gray-300">S3</span>
-                    </div>
-                    <div class="flex flex-col items-center mx-4 mb-4">
-                        <div class="hex">
-                            <div class="hex-content"><i class="fas fa-database"></i></div>
-                        </div>
-                        <span class="text-xs font-semibold mt-2 text-gray-300">RDS</span>
-                    </div>
-                    <div class="flex flex-col items-center mx-4 mb-4">
-                        <div class="hex">
-                            <div class="hex-content"><i class="fas fa-network-wired"></i></div>
-                        </div>
-                        <span class="text-xs font-semibold mt-2 text-gray-300">VPC</span>
-                    </div>
-                    <div class="flex flex-col items-center mx-4 mb-4">
-                        <div class="hex">
-                            <div class="hex-content"><i class="fas fa-bolt"></i></div>
-                        </div>
-                        <span class="text-xs font-semibold mt-2 text-gray-300">Lambda</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 mt-12 max-w-5xl mx-auto">
-                <div class="bg-aws-dark p-6 rounded-xl border border-gray-700 hover:border-aws-violet transition-colors">
-                    <h3 class="text-lg font-bold text-white mb-4 border-b border-gray-700 pb-2"><i class="fas fa-code text-aws-blue mr-2"></i> Languages & Frameworks</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Python</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">NumPy</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Pandas</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Matplotlib</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Java</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">C Language</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">SQL</span>
-                    </div>
-                </div>
-
-                <div class="bg-aws-dark p-6 rounded-xl border border-gray-700 hover:border-aws-violet transition-colors">
-                    <h3 class="text-lg font-bold text-white mb-4 border-b border-gray-700 pb-2"><i class="fas fa-tools text-aws-blue mr-2"></i> Environments & OS</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">Linux</span>
-                        <span class="px-3 py-1.5 bg-gray-800 border border-gray-600 rounded text-sm text-gray-300 hover:border-aws-violet hover:text-white cursor-default transition-colors">AWS Environment</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education & Certificates Section -->
-    <section id="education" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-base text-aws-violet font-semibold tracking-wide uppercase">Background</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-aws-navy sm:text-4xl">
-                    Education & Credentials
-                </p>
-                <div class="mt-4 w-24 h-1 bg-aws-violet mx-auto rounded"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                
-                <!-- Education Column -->
+          </a>
+          <div class="grid gap-6">
+            <article class="card reveal rounded-2xl p-7">
+              <div class="flex items-start gap-4">
+                <div class="logo-tile"><img src="assets/logos/google-cloud.svg" alt="Google Cloud official logo" loading="lazy"></div>
                 <div>
-                    <h3 class="text-2xl font-bold text-aws-navy mb-8 flex items-center">
-                        <i class="fas fa-graduation-cap text-aws-blue mr-3"></i> Formal Education
-                    </h3>
-                    
-                    <div class="space-y-8">
-                        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-aws-violet group hover:bg-gray-50 transition-colors">
-                            <h4 class="text-xl font-bold text-gray-900">B.E. in Computer Engineering</h4>
-                            <div class="text-aws-violet font-medium mt-1">SVIT Vasad</div>
-                            <div class="text-sm text-gray-500 mt-2"><i class="far fa-calendar-alt mr-1"></i> 2023 - 2027</div>
-                            <div class="mt-4 inline-block bg-aws-navy text-white px-3 py-1 rounded text-sm font-bold shadow-sm">
-                                CGPA: 8.96
-                            </div>
-                        </div>
-                    </div>
+                  <h3 class="text-lg font-bold">Google Cloud Skill Boost: Gen AI Launchpad</h3>
                 </div>
-
-                <!-- Certifications Column -->
+              </div>
+            </article>
+            <article class="card reveal rounded-2xl p-7">
+              <div class="flex items-start gap-4">
+                <span class="logo-tile font-mono text-lg font-bold text-slate-900">IBM</span>
                 <div>
-                    <h3 class="text-2xl font-bold text-aws-navy mb-8 flex items-center">
-                        <i class="fas fa-award text-aws-violet mr-3"></i> Certifications
-                    </h3>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <a href="https://www.credly.com/badges/cf7e355c-aec4-4bde-b65a-23c2a5af66be/public_url" target="_blank" class="block bg-white p-5 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center aws-card group hover:!border-aws-violet">
-                            <div class="w-16 h-16 bg-aws-light rounded-full flex items-center justify-center mb-4 group-hover:bg-aws-violet transition-colors">
-                                <i class="fas fa-cloud text-2xl text-aws-navy group-hover:text-white"></i>
-                            </div>
-                            <h4 class="font-bold text-gray-900 text-sm mb-2">AWS Certified Cloud Practitioner</h4>
-                            <span class="text-xs font-semibold text-aws-violet mt-auto">View Credential <i class="fas fa-external-link-alt ml-1"></i></span>
-                        </a>
-
-                        <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center aws-card group">
-                            <div class="w-16 h-16 bg-aws-light rounded-full flex items-center justify-center mb-4 group-hover:bg-aws-blue transition-colors">
-                                <i class="fas fa-certificate text-2xl text-aws-navy group-hover:text-white"></i>
-                            </div>
-                            <h4 class="font-bold text-gray-900 text-sm mb-2">AWS Cloud Practitioner Essentials</h4>
-                        </div>
-                         
-                         <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100 flex flex-col items-center text-center aws-card group sm:col-span-2 md:col-span-1 md:col-start-1">
-                            <div class="w-16 h-16 bg-aws-light rounded-full flex items-center justify-center mb-4 group-hover:bg-gray-800 transition-colors">
-                                <i class="fab fa-google text-2xl text-aws-navy group-hover:text-white"></i>
-                            </div>
-                            <h4 class="font-bold text-gray-900 text-sm mb-2">Google Cloud Career Launchpad: Gen AI Leader Track</h4>
-                        </div>
-                    </div>
+                  <h3 class="text-lg font-bold">IBM Summer Internship: Agentic AI</h3>
                 </div>
-
-            </div>
+              </div>
+            </article>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Footer / Contact -->
-    <footer class="bg-aws-dark text-white pt-16 pb-8 border-t-[6px] border-aws-violet">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center md:items-start mb-12">
-                
-                <div class="mb-8 md:mb-0 text-center md:text-left max-w-sm">
-                    <div class="font-bold text-2xl tracking-wider mb-4">
-                        <span class="text-aws-violet">&lt;</span> DHAVAL <span class="text-aws-violet">/&gt;</span>
-                    </div>
-                    <p class="text-gray-400 text-sm">
-                        Building the future of cloud infrastructure. Let's connect and discuss how I can bring value to your team.
-                    </p>
-                </div>
-
-                <div class="flex flex-col items-center md:items-end">
-                    <h3 class="text-lg font-semibold mb-4 text-gray-200">Connect With Me</h3>
-                    <div class="flex space-x-4">
-                        <a href="https://www.linkedin.com/in/dhaval-sanchala-114832320?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-aws-blue transition-colors duration-300">
-                            <i class="fab fa-linkedin-in text-xl"></i>
-                        </a>
-                        <a href="mailto:dhavalsanchala1705@gmail.com" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-aws-violet transition-colors duration-300">
-                            <i class="fas fa-envelope text-xl"></i>
-                        </a>
-                    </div>
-                    <div class="mt-4 md:mt-6">
-                         <a href="https://drive.google.com/file/d/1_JKFWYc4QJFzDl4SbDl0WQpj6Xl9ZMHs/view?usp=drive_link" target="_blank" class="text-sm font-medium text-aws-violet hover:text-white transition-colors">
-                            <i class="fas fa-download mr-1"></i> Download Resume
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
-                <p>&copy; 2026 Dhaval Sanchala. All rights reserved.</p>
-                <p class="mt-2 md:mt-0">Built with HTML & Tailwind CSS</p>
-            </div>
+    <section id="skills" class="scroll-mt-20 border-y border-theme surface-2 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[.24em] accent">04 / Skills</p>
+          <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Technical toolkit</h2>
         </div>
-    </footer>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="card reveal rounded-2xl p-6">
+            <div class="mb-5 flex items-center gap-3"><div class="logo-tile"><img src="assets/logos/aws.svg" alt="AWS official logo" loading="lazy"></div><h3 class="text-xl font-bold">AWS</h3></div>
+            <p class="leading-8 text-muted">EC2, S3, IAM, VPC basics, RDS, DynamoDB, EBS, EFS, ELB, Auto Scaling, CloudFront, Lambda, Cognito, ECS</p>
+          </article>
+          <article class="card reveal rounded-2xl p-6">
+            <div class="mb-5 flex items-center gap-3"><div class="logo-tile"><img src="assets/logos/jenkins.svg" alt="Jenkins official logo" loading="lazy"></div><h3 class="text-xl font-bold">CI/CD</h3></div>
+            <p class="leading-8 text-muted">Jenkins, GitLab CI/CD, GitHub Actions</p>
+            <div class="mt-4 flex gap-2"><img src="assets/logos/gitlab.svg" alt="GitLab official logo" class="h-8 w-8" loading="lazy"><img src="assets/logos/github-actions.svg" alt="GitHub Actions official logo" class="h-8 w-8" loading="lazy"></div>
+          </article>
+          <article class="card reveal rounded-2xl p-6">
+            <div class="mb-5 flex items-center gap-3"><div class="logo-tile"><img src="assets/logos/terraform.svg" alt="Terraform official logo" loading="lazy"></div><h3 class="text-xl font-bold">IaC</h3></div>
+            <p class="leading-8 text-muted">Terraform, Ansible (basics)</p>
+            <div class="mt-4"><img src="assets/logos/ansible.svg" alt="Ansible official logo" class="h-8 w-8" loading="lazy"></div>
+          </article>
+          <article class="card reveal rounded-2xl p-6">
+            <div class="mb-5 flex items-center gap-3"><div class="logo-tile"><img src="assets/logos/docker.svg" alt="Docker official logo" loading="lazy"></div><h3 class="text-xl font-bold">Containers</h3></div>
+            <p class="leading-8 text-muted">Docker, Docker Compose</p>
+          </article>
+          <article class="card reveal rounded-2xl p-6">
+            <div class="mb-5 flex items-center gap-3"><div class="logo-tile"><img src="assets/logos/linux.svg" alt="Linux official logo" loading="lazy"></div><h3 class="text-xl font-bold">Systems</h3></div>
+            <p class="leading-8 text-muted">Linux, Shell scripting, SSH, Git, GitHub, networking fundamentals</p>
+            <div class="mt-4"><img src="assets/logos/git.svg" alt="Git official logo" class="h-8 w-8" loading="lazy"></div>
+          </article>
+          <article class="card reveal rounded-2xl p-6">
+            <div class="mb-5 flex items-center gap-3"><div class="logo-tile"><img src="assets/logos/python.svg" alt="Python official logo" loading="lazy"></div><h3 class="text-xl font-bold">Languages</h3></div>
+            <p class="leading-8 text-muted">C, Python, Java, SQL, Pandas, NumPy, Matplotlib</p>
+            <div class="mt-4 flex gap-2"><img src="assets/logos/java.svg" alt="Java official logo" class="h-8 w-8" loading="lazy"></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <section id="experience" class="scroll-mt-20 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[.24em] accent">05 / Experience</p>
+          <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Experience</h2>
+        </div>
+        <article class="card reveal rounded-2xl p-7 sm:p-9">
+          <div class="grid gap-8 lg:grid-cols-[.55fr_1.45fr]">
+            <div>
+              <p class="font-mono text-xs accent">June-July 2026</p>
+              <h3 class="mt-4 text-2xl font-bold">Gen AI &amp; Cloud Computing Intern</h3>
+              <p class="mt-2 text-muted">BharatCares (CSRBOX Group)</p>
+            </div>
+            <div>
+              <p class="text-lg leading-relaxed text-muted">Built CloudArch AI, which turns plain-language app descriptions into AWS architecture blueprints using Google Gemini, with AWS Cognito, S3 and CloudFront.</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="rounded-md border border-theme px-3 py-1 font-mono text-xs text-muted">Google Gemini</span>
+                <span class="rounded-md border border-theme px-3 py-1 font-mono text-xs text-muted">AWS Cognito</span>
+                <span class="rounded-md border border-theme px-3 py-1 font-mono text-xs text-muted">Amazon S3</span>
+                <span class="rounded-md border border-theme px-3 py-1 font-mono text-xs text-muted">CloudFront</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="scroll-mt-20 border-y border-theme surface-2 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[.24em] accent">06 / Projects</p>
+          <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Selected projects</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="card reveal rounded-2xl p-7">
+            <p class="font-mono text-xs accent">Infrastructure / AWS</p>
+            <h3 class="mt-4 text-2xl font-bold">Multi-Environment AWS Infrastructure</h3>
+            <p class="mt-4 leading-relaxed text-muted">Dev, Test and Prod with Terraform workspaces; remote state in S3 with locking.</p>
+            <div class="mt-6 flex flex-wrap gap-2"><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">Terraform</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">AWS</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">S3</span></div>
+          </article>
+          <article class="card reveal rounded-2xl p-7">
+            <p class="font-mono text-xs accent">CI/CD / Node.js</p>
+            <h3 class="mt-4 text-2xl font-bold">Node.js CI/CD Pipeline</h3>
+            <p class="mt-4 leading-relaxed text-muted">GitLab build, test, push and deploy stages on a self-hosted runner.</p>
+            <div class="mt-6 flex flex-wrap gap-2"><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">GitLab CI/CD</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">Node.js</span></div>
+          </article>
+          <article class="card reveal rounded-2xl p-7">
+            <p class="font-mono text-xs accent">CI/CD / Django</p>
+            <h3 class="mt-4 text-2xl font-bold">Django Notes CI/CD</h3>
+            <p class="mt-4 leading-relaxed text-muted">Jenkins declarative pipeline, master-agent on EC2, Docker Hub, Docker Compose.</p>
+            <div class="mt-6 flex flex-wrap gap-2"><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">Jenkins</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">EC2</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">Docker</span></div>
+          </article>
+          <article class="card reveal rounded-2xl p-7">
+            <p class="font-mono text-xs accent">AI / EdTech</p>
+            <h3 class="mt-4 text-2xl font-bold">Fundaminds AI</h3>
+            <p class="mt-4 leading-relaxed text-muted">AI aptitude-testing platform with teacher-managed rooms and analytics.</p>
+            <div class="mt-6 flex flex-wrap gap-2"><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">AI</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">Analytics</span></div>
+          </article>
+          <article class="card reveal rounded-2xl p-7 md:col-span-2">
+            <p class="font-mono text-xs accent">Sustainability</p>
+            <h3 class="mt-4 text-2xl font-bold">Eco Earn</h3>
+            <p class="mt-4 leading-relaxed text-muted">E-waste pickup scheduling with reward points.</p>
+            <div class="mt-6 flex flex-wrap gap-2"><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">E-waste</span><span class="rounded-md accent-soft px-3 py-1 font-mono text-xs accent">Scheduling</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="scroll-mt-20 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[.24em] accent">07 / Achievements</p>
+          <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Achievements</h2>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-3">
+          <article class="card reveal rounded-2xl p-7"><p class="font-mono text-xs accent">Current</p><h3 class="mt-4 text-xl font-bold">Tech Lead, AWS Student Builder Group SVIT</h3></article>
+          <article class="card reveal rounded-2xl p-7"><p class="font-mono text-xs accent">Mecia Hacks 2.0</p><h3 class="mt-4 text-xl font-bold">3rd rank</h3></article>
+          <article class="card reveal rounded-2xl p-7"><p class="font-mono text-xs accent">Semester 1 university exam</p><h3 class="mt-4 text-xl font-bold">1st rank</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="scroll-mt-20 border-t border-theme surface-2 py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal rounded-3xl border border-theme surface p-8 sm:p-12 lg:flex lg:items-center lg:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[.24em] accent">08 / Contact</p>
+            <h2 class="mt-4 text-4xl font-bold sm:text-5xl">Let's connect.</h2>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3 lg:mt-0">
+            <a href="https://www.linkedin.com/in/dhaval-sanchala-114832320?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-3 rounded-lg border border-theme surface-2 px-5 py-3 font-bold">
+              <img src="assets/logos/linkedin.svg" alt="LinkedIn official logo" class="h-5 w-5" loading="lazy"> LinkedIn
+            </a>
+            <a href="mailto:dhavalsanchala1705@gmail.com" class="focus-ring inline-flex items-center gap-3 rounded-lg border border-theme surface-2 px-5 py-3 font-bold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email
+            </a>
+            <a href="https://drive.google.com/file/d/1hUSwReZ3Q55697JousMrJ5X2ReadLQAm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex items-center gap-3 rounded-lg accent-bg px-5 py-3 font-bold text-slate-950">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg> Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-theme py-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <p>&copy; <span id="year"></span> Dhaval Sanchala</p>
+      <p class="font-mono text-xs">Built with HTML &amp; Tailwind CSS</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const storedTheme = localStorage.getItem('portfolio-theme');
+    const initialTheme = storedTheme || 'dark';
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      localStorage.setItem('portfolio-theme', theme);
+      const isLight = theme === 'light';
+      themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`);
+      themeIcon.innerHTML = isLight
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>'
+        : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+    }
+    setTheme(initialTheme);
+    themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+    }));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('.nav-link')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const typedSkills = document.getElementById('typed-skills');
+    if (reduceMotion) {
+      typedSkills.textContent = 'cloud build --focus=aws';
+    } else {
+      const lines = ['cloud build --focus=aws', 'deploy --pipeline=ci-cd', 'scale --platform=cloud'];
+      let lineIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+      function type() {
+        const line = lines[lineIndex];
+        typedSkills.textContent = deleting ? line.slice(0, charIndex--) : line.slice(0, charIndex++);
+        let delay = deleting ? 35 : 70;
+        if (!deleting && charIndex > line.length) {
+          deleting = true;
+          delay = 1300;
+        } else if (deleting && charIndex < 0) {
+          deleting = false;
+          lineIndex = (lineIndex + 1) % lines.length;
+          charIndex = 0;
+          delay = 350;
+        }
+        setTimeout(type, delay);
+      }
+      type();
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
